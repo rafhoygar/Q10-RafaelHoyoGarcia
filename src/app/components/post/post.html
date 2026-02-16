@@ -1,0 +1,14 @@
+<h2>Crear Post</h2>
+<form (ngSubmit)="enviarPost()" class="post-form">
+  <input type="text" [(ngModel)]="postData.title" name="title" placeholder="Título" required>
+  <textarea [(ngModel)]="postData.body" name="body" placeholder="Contenido" required></textarea>
+  <button type="submit">Enviar</button>
+</form>
+
+<div *ngIf="response" class="post-response-card">
+  <h3>Post creado correctamente</h3>
+  <p><strong>ID devuelto:</strong> {{ response.id }}</p>
+  <p><strong>Título:</strong> {{ response.title }}</p>
+  <p><strong>Contenido:</strong> {{ response.body }}</p>
+</div>
+
